@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a group</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<h1>You're invited</h1>
+<p>Someone shared a group in <strong>Finances</strong> with you, to split costs together.</p>
+<p><a id="open" class="button" href="#">Open in Finances</a></p>
+<div class="card">
+<p><strong>Don't have Finances yet?</strong> Install it first, then come back to this link and tap the button again.</p>
+<p class="muted">No account needed: you only choose the name the others will see.</p>
+</div>
+<p class="muted" style="font-size:15px">The part of this link after the # holds the group's key. Browsers never send it to any server — not to this site and not to anyone else.</p>
+<p id="bad" class="muted" hidden>This link is incomplete. Ask for it to be sent again.</p>
+<script>
+(function () {
+  var key = location.hash.slice(1);
+  var open = document.getElementById('open');
+  if (!key) { open.hidden = true; document.getElementById('bad').hidden = false; return; }
+  var target = 'expensemanager://join#' + key;
+  open.href = target;
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { setTimeout(function () { location.href = target; }, 300); }
+})();
+</script>
+</main></body></html>
